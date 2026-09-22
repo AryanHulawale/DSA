@@ -37,15 +37,15 @@ void add_at_end(struct node *head, int data)
 
 void insert(struct node **head, int data, int pos)
 {
-    if (*head == NULL)
-    {
-        printf("Linked List Empty");
-        return;
-    }
-
     struct node *temp = malloc(sizeof(struct node));
     temp->data = data;
     temp->link = NULL;
+
+    if (*head == NULL)
+    {
+        *head = temp;
+        return;
+    }
 
     if (pos == 1)
     {
@@ -68,7 +68,6 @@ void insert(struct node **head, int data, int pos)
         temp->link = prev->link;
         prev->link = temp;
     }
-   
 }
 void delete(struct node **head, int pos)
 {
@@ -88,7 +87,7 @@ void delete(struct node **head, int pos)
     {
         struct node *ptr = *head;
         struct node *prev = *head;
-        
+
         int count = 1;
         while (count < pos)
         {
@@ -96,15 +95,12 @@ void delete(struct node **head, int pos)
             prev = ptr;
             ptr = ptr->link;
         }
-        
+
         prev->link = ptr->link;
         free(ptr);
         ptr = NULL;
     }
-  
 }
-
-
 
 int main()
 {
